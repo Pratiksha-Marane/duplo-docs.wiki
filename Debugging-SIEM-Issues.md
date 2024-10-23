@@ -58,7 +58,7 @@
      sudo service wazuh-agent restart
      ```
 
-## 3. Wazuh is Installed but in an Inactive State
+3. Wazuh is Installed but in an Inactive State
 
 1. SSH into the compliance instance.
 2. Navigate to:
