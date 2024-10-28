@@ -95,3 +95,10 @@
 After agent deployment, check the SIEM dashboard to be up and running.
 
 ---
+Recording
+
+[SIEM in Non-default Infrastructure](https://duplocloud.zoom.us/rec/share/ajCMRIkVwMIBXZA_yvkh8l98PotAKg_tZ7I0ZFWq-JspkvMdpusKvz9usz5CyR-N.t62DklBZ1Qip0Mj6)
+
+Passcode: Vh!a!3Y6
+
+___
