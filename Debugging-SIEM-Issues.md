@@ -79,4 +79,38 @@
    ```
 
 
+## 5  Fixing CloudTrail Logs Visibility with KMS Key Permissions
 
+## Problem
+
+CloudTrail logs are encrypted with KMS, but the role doesn't have permission to decrypt them, causing the logs to be inaccessible.
+
+
+### Steps
+
+1. **Identify the KMS Key**  
+   Find the KMS key attached to the SIEM Instance(duploservices-compliance).
+
+2. **Update the KMS Key Policy**  
+   Add the following block to the key policy:
+
+   ```json
+   {
+     "Sid": "Enable Decryption of objects by Compliance",
+     "Effect": "Allow",
+     "Principal": {
+       "AWS": "arn:aws:iam::116981772864:role/duploservices-compliance"
+     },
+     "Action": [
+       "kms:Decrypt",
+       "kms:GenerateDataKey"
+     ],
+     "Resource": "*"
+   }
+   ```
+
+3. **Save the Policy**  
+   Apply the changes to the KMS key policy.
+
+4. **Verify Logs**  
+   Check CloudTrail logs in S3 to confirm visibility.
