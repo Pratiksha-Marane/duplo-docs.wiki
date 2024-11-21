@@ -114,3 +114,48 @@ CloudTrail logs are encrypted with KMS, but the role doesn't have permission to 
 
 4. **Verify Logs**  
    Check CloudTrail logs in S3 to confirm visibility.
+
+## 6 Resolving RSA Key Issue on Ubuntu 22 for SIEM Host
+
+## Scenario  
+When the SIEM host is configured to use an RSA key for SSH authentication, Ubuntu 22 does not support RSA keys by default. This results in failed SSH access to the host, which also affects operations such as installing or managing the Wazuh agent and ensuring the functionality of the network agent.
+
+### Important Note  
+This solution applies **only if the host is configured with an RSA key**.
+
+---
+
+## Solution  
+
+To enable SSH access to a host using an RSA key, follow these steps to modify the SSH server configuration.
+
+### Steps to Resolve  
+
+1. **Check If the Host Uses an RSA Key**  
+   Ensure the host is configured to use an RSA key for SSH authentication.  
+
+2. **Edit the SSH Configuration File**  
+   Open the SSH daemon configuration file using the following command:  
+   ```bash
+   vim /etc/ssh/sshd_config
+   ```
+
+3. **Enable RSA Key Support**  
+   Add the following lines to the file to explicitly allow RSA keys:  
+   ```plaintext
+   HostKeyAlgorithms +ssh-rsa
+   PubkeyAcceptedKeyTypes +ssh-rsa
+   ```
+
+4. **Restart the SSH Service**  
+   Apply the changes by restarting the SSH service:  
+   ```bash
+   service sshd restart
+   ```
+
+5. **Verify SSH Access**  
+
+
+
+
+
