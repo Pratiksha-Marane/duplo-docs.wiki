@@ -30,12 +30,10 @@ Before starting, collect the following details:
 - **Zone**  
 - **Project ID**  
 
-## 6. Enable Billing Account
-- Request an admin (e.g., **Zafar**) to link the new GCP project to a billing account.  
 
-## 7. Automated Deployment Steps
+## 6. Automated Deployment Steps
 First, navigate to the directory:  
-Run the following commands in sequence to deploy infrastructure
+Ensure Terraform is run from the **release_jul_2024** branch.  
 
 1. Enable required GCP APIs:  
    ```
@@ -49,15 +47,15 @@ Run the following commands in sequence to deploy infrastructure
 
 3. Create a deployment plan:  
    ```
-   ./deploy_gcp_infrastructure.sh <project-id> <project-URL> [venkat@duplocloud.net](mailto:venkat@duplocloud.net) <region> <zone>
+   ./deploy_gcp_infrastructure.sh <project-id> <project-URL> venkat@duplocloud.net <region> <zone>
    ```
 
 4. Apply the deployment:  
    ```
-   ./deploy_gcp_infrastructure.sh <project-id> <project-URL> [venkat@duplocloud.net](mailto:venkat@duplocloud.net) <region> <zone> --apply
+   ./deploy_gcp_infrastructure.sh <project-id> <project-URL> venkat@duplocloud.net <region> <zone> --apply
    ```
 
-## 8. Certificate Activation
+## 7. Certificate Activation
 Once the deployment script creates a certificate:
 - If **using a non-`*.duplocloud.net` DNS**:  
   - Add the provided **CNAME record** to the DNS you created earlier to activate the certificate.  
@@ -66,19 +64,17 @@ Once the deployment script creates a certificate:
   - Add the CNAME record to the `*.duplocloud.net` DNS.  
   - Send the CNAME record to (e.g., Raghavan) for configuration.
 
-## 9. Additional Configuration
+## 8. Additional Configuration
 - Provide the **Load Balancer IP** and the **Portal URL**:  
   - Add them to DNS and SSO for proper configuration.  
- 
 
-### 10. Update the Portal  
+### 9. Update the Portal  
 1. Set the GCP project and authenticate your Google Cloud account:  
    ```
    gcloud config set project <project-id>
    gcloud auth login
    ```  
-2. Ensure the portal is updated to the **July Latest Version** .
-
- ```
-   GCP_PROJECT_ID=<projcet-id> VERSION=branch/release_jul_2024/latest UI_VERSION=branch/release_jul_2024/latest  GCP_REGION=<region> GCP_ZONE=<Zone> ./update-duplo.sh
+2. Ensure the portal is updated to the **July Latest Version**:  
+   ```
+   GCP_PROJECT_ID=<project-id> VERSION=branch/release_jul_2024/latest UI_VERSION=branch/release_jul_2024/latest  GCP_REGION=<region> GCP_ZONE=<Zone> ./update-duplo.sh
    ```
