@@ -58,16 +58,8 @@
 ## Redis Proxy Server Setup
 
 ### Steps:
-1. **Create a Virtual Machine (VM):**
-   - Launch a new VM instance within the desired VPC.
 
-2. **SSH into the VM:**
-   - Use SSH to connect to the newly created VM:
-     ```bash
-     ssh <username>@<vm-ip-address>
-     ```
-
-3. **Install Nutcracker for Redis:**
+1. **Install Nutcracker for Redis:**
    - First, update the package list:
      ```bash
      sudo apt-get update
@@ -77,7 +69,7 @@
      sudo apt-get install nutcracker
      ```
 
-4. **Update the Nutcracker Configuration File:**
+2. **Update the Nutcracker Configuration File:**
    - Navigate to the location where the `nutcracker.yml` file is stored.
    - Update the file with the following configuration:
 
@@ -95,22 +87,22 @@
          - 10.173.94.219:6379:1
      ```
 
-5. **Save the File:**
+3. **Save the File:**
    - Ensure the `nutcracker.yml` file is saved after editing.
 
-6. **Locate the Nutcracker Installation Directory:**
+4. **Locate the Nutcracker Installation Directory:**
    - Run the following command to find where Nutcracker is installed:
      ```bash
      whereis nutcracker
      ```
 
-7. **Navigate to the Systemd Directory:**
+5. **Navigate to the Systemd Directory:**
    - Go to the systemd directory to manage the Nutcracker service:
      ```bash
      cd /etc/systemd/system
      ```
 
-8. **Create the Nutcracker Service File:**
+6. **Create the Nutcracker Service File:**
    - Create a file named `nutcracker.service` with the following content:
 
      ```ini
@@ -128,7 +120,7 @@
 
    - Save the file after adding the configuration.
 
-9. **Start the Nutcracker Service:**
+7. **Start the Nutcracker Service:**
    - Use the following commands to start and check the status of the Nutcracker service:
      ```bash
      systemctl start nutcracker.service
