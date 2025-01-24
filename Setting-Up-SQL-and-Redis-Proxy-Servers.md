@@ -39,8 +39,8 @@
        User=root
        Type-simple
        Working Directory=/usr/local/bin
-       ExecStart=/usr/local/bin/cloud-sql-proxy duplo-non-prod-434116:us-west2:verb-cluster-dev01 -p 30001 --private-ip 
-       address 10.6.0.8
+       ExecStart=/usr/local/bin/cloud-sql-proxy {Sql-server endpoint} -p 30001 --private-ip 
+       address {private ip of instance}
        Restart always
        StandardOutput-journal
      ```
