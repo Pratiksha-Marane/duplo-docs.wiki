@@ -6,7 +6,7 @@
 
 ### Steps:
 1. **Create a Virtual Machine (VM):**
-   - Launch a new VM instance within the Non-Prod VPC Named as Nonprod-Proxy.
+   - Launch a new Proxy VM instance within the same VPC where we have SQL instance.
 
 
 2. **SSH into the VM:**
@@ -39,8 +39,8 @@
        User=root
        Type-simple
        Working Directory=/usr/local/bin
-       ExecStart=/usr/local/bin/cloud-sql-proxy {Sql-server endpoint} -p 30001 --private-ip 
-       address {private ip of instance}
+       ExecStart=/usr/local/bin/cloud-sql-proxy {Sql-server endpoint} -p {Give port where u want to run the proxy} --private-ip 
+       address {private ip of vm instance}
        Restart always
        StandardOutput-journal
      ```
@@ -57,76 +57,17 @@
 
 ## Redis Proxy Server Setup
 
-### Steps:
+**Set Up the SSH Tunnel**
+   - Use the `gcloud compute ssh` command to create an SSH tunnel from your local machine through the Compute Engine VM to the Redis instance.
 
-1. **Install Nutcracker for Redis:**
-   - First, update the package list:
-     ```bash
-     sudo apt-get update
-     ```
-   - Then, install Nutcracker:
-     ```bash
-     sudo apt-get install nutcracker
-     ```
+   Run the following command (replace placeholders with your specific details):
 
-2. **Update the Nutcracker Configuration File:**
-   - Navigate to the location where the `nutcracker.yml` file is stored.
-   - Update the file with the following configuration:
+   ```bash
+   gcloud compute ssh test-instance --zone=us-central1-a --ssh-flag="-N -L 6379:<privateRedisInstanceIp>:6379"
+  ```
 
-     ```yaml
-     redis-dev:
-       listen: {private-ip-of-redis-dev}:40001
-       redis: true
-       servers:
-         - 10.56.173.27:6379:1
-
-     redis-staging:
-       listen: {private-ip-of-redis-staging}:40002
-       redis: true
-       servers:
-         - 10.173.94.219:6379:1
-     ```
-
-3. **Save the File:**
-   - Ensure the `nutcracker.yml` file is saved after editing.
-
-4. **Locate the Nutcracker Installation Directory:**
-   - Run the following command to find where Nutcracker is installed:
-     ```bash
-     whereis nutcracker
-     ```
-
-5. **Navigate to the Systemd Directory:**
-   - Go to the systemd directory to manage the Nutcracker service:
-     ```bash
-     cd /etc/systemd/system
-     ```
-
-6. **Create the Nutcracker Service File:**
-   - Create a file named `nutcracker.service` with the following content:
-
-     ```ini
-     [Service]
-     User=root
-     WorkingDirectory=/usr/sbin
-     ExecStart=/usr/sbin/nutcracker -conf-file /opt/nutcracker.yaml
-     # Optional items below
-     Restart=always
-     RestartSec=3
-
-     [Install]
-     WantedBy=multi-user.target
-     ```
-
-   - Save the file after adding the configuration.
-
-7. **Start the Nutcracker Service:**
-   - Use the following commands to start and check the status of the Nutcracker service:
-     ```bash
-     systemctl start nutcracker.service
-     systemctl status nutcracker.service
-     ```
-
----
+- test-instance: Replace with the name of your VM.
+- us-central1-a: Replace with the zone of your VM.
+- privateRedisInstanceIp: Replace with the private IP address of your Redis instance.
 
 
