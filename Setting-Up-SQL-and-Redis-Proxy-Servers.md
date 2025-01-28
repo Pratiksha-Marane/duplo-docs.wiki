@@ -39,7 +39,7 @@
        User=root
        Type-simple
        Working Directory=/usr/local/bin
-       ExecStart=/usr/local/bin/cloud-sql-proxy {Sql-server endpoint} -p {Give port where u want to run the proxy} --private-ip 
+       ExecStart=/usr/local/bin/cloud-sql-proxy {Sql-server endpoint} -p {Provide the port on which it should run locally} --private-ip 
        address {private ip of vm instance}
        Restart always
        StandardOutput-journal
@@ -56,18 +56,65 @@
      ```
 
 ## Redis Proxy Server Setup
+## Steps to Set Up
 
-**Set Up the SSH Tunnel**
-   - Use the `gcloud compute ssh` command to create an SSH tunnel from your local machine through the Compute Engine VM to the Redis instance.
+### 1. Set the Correct Project
+Run the following command on your local to set your project in `gcloud`:
 
-   Run the following command (replace placeholders with your specific details):
+```bash
+gcloud config set project {project-id}
+```
 
-   ```bash
-   gcloud compute ssh test-instance --zone=us-central1-a --ssh-flag="-N -L 6379:<privateRedisInstanceIp>:6379"
-  ```
+Verify the project configuration by running:
 
-- test-instance: Replace with the name of your VM.
-- us-central1-a: Replace with the zone of your VM.
-- privateRedisInstanceIp: Replace with the private IP address of your Redis instance.
+```bash
+gcloud config get-value project
+```
+
+Ensure the output matches your intended project ID: `{project-id}`.
+
+---
+
+### 2. Connect to OpenVPN
+- Connect to perimeter81.
+
+---
+
+### 3. Create SSH Tunnel to Proxy Server
+Run the following command to create an SSH tunnel from your local machine to the proxy server:
+
+```bash
+gcloud compute ssh {vm instance-name} --zone=us-west2-b --ssh-flag="-N -L 6379:<redis-ip>:6379"
+```
+
+Replace `<redis-ip>` with the actual private IP address of the Redis instance.
+
+---
+
+### 4. Access Redis
+After setting up the SSH tunnel, you can access the Redis instance using the following command on your local machine:
+
+```bash
+redis-cli -h localhost -p 6379
+```
+
+---
+
+## Configuring Firewall Rules
+
+1. **Go to the "Firewall" section** in your GCP console.
+
+2. **Click on "Create firewall rule"**.
+
+3. **Fill in the details:**
+   - **Name:** `proxy`
+   - **Network:** `select your vpc`
+   - **Target Tags:** `proxy-vm name`
+   - **Source IPv4 Range:** `<Your public IP>/32` or `Perimeter81 IP`
+   - **Protocol and Ports:**
+     - **Select:** `TCP`
+     - **Port:** `22,{Provide the port that you have assigned to run SQL locally} `
+
+4. **Click on "CREATE"** to save the firewall rule.
 
 
